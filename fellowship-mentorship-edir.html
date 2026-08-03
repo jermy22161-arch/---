@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ማኅበራዊ መድረክ — ማኅበር ኔትወርክ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@400;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16302A; --ink-deep:#0D1E1A; --parchment:#F1E6C8; --parchment-soft:#F7EFDA;
+    --gold:#C99A3C; --gold-bright:#E3BB5C; --wine:#7B2530; --charcoal:#241C13; --mist:#C9D6CE;
+    --line: rgba(201,154,60,0.35);
+    --font-display:"Noto Serif Ethiopic", serif; --font-body:"Noto Sans Ethiopic", sans-serif;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--ink); color:var(--mist); font-family:var(--font-body); line-height:1.7; }
+  h1,h2,h3,h4{ font-family:var(--font-display); color:var(--parchment-soft); margin:0; }
+  p{ margin:0; } a{ color:inherit; text-decoration:none; } button{ font-family:inherit; cursor:pointer; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 24px; }
+  .eyebrow{ font-size:13px; letter-spacing:.14em; color:var(--gold-bright); font-weight:600; display:flex; align-items:center; gap:10px; }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--gold-bright); }
+
+  .site-header{ position:sticky; top:0; z-index:50; background:rgba(13,30,26,0.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  .site-header .wrap{ display:flex; align-items:center; justify-content:space-between; height:76px; }
+  .logo{ display:flex; align-items:center; gap:12px; font-family:var(--font-display); font-size:19px; font-weight:700; color:var(--parchment-soft); }
+  .logo .mark{ width:26px; height:26px; }
+  .back-link{ font-size:14.5px; color:var(--mist); }
+  .back-link:hover{ color:var(--gold-bright); }
+
+  .page-hero{ padding:64px 0 0; border-bottom:1px solid var(--line); }
+  .page-hero h1{ font-size:clamp(30px,4vw,44px); margin-top:14px; }
+  .page-hero p{ max-width:600px; margin-top:14px; color:var(--mist); font-size:15.5px; padding-bottom:36px; }
+
+  .tabs-nav{ display:flex; gap:8px; }
+  .tab-btn{
+    background:none; border:none; color:var(--mist); font-family:var(--font-display);
+    font-size:19px; padding:16px 26px; position:relative; font-weight:600;
+  }
+  .tab-btn.active{ color:var(--gold-bright); }
+  .tab-btn .underline{ position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--gold-bright); transform:scaleX(0); transition:transform .25s ease; }
+  .tab-btn.active .underline{ transform:scaleX(1); }
+
+  .tab-panel{ display:none; padding:56px 0 90px; }
+  .tab-panel.active{ display:block; }
+
+  .panel-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; margin-bottom:40px; }
+  .panel-head p{ max-width:480px; color:var(--mist); font-size:15px; margin-top:10px; }
+  .action-btn{ background:var(--gold); color:var(--ink-deep); font-weight:700; padding:13px 26px; border-radius:3px; border:none; font-size:14.5px; white-space:nowrap; }
+  .action-btn:hover{ background:var(--gold-bright); }
+
+  /* Mentor cards */
+  .mentor-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .mentor-card{ background:var(--parchment); color:var(--charcoal); border-radius:5px; padding:28px 24px; border:1px solid rgba(36,28,19,0.08); }
+  .mentor-avatar{
+    width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg,var(--wine),var(--gold));
+    display:flex; align-items:center; justify-content:center; color:var(--parchment-soft); font-family:var(--font-display);
+    font-size:20px; font-weight:700; margin-bottom:16px;
+  }
+  .mentor-name{ font-size:17px; font-weight:700; color:var(--charcoal); }
+  .mentor-role{ font-size:13px; color:var(--wine); font-weight:600; margin-top:4px; }
+  .mentor-bio{ font-size:13.5px; color:rgba(36,28,19,0.72); margin-top:12px; }
+  .mentor-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+  .mentor-tag{ background:rgba(123,37,48,0.08); color:var(--wine); border:1px solid rgba(123,37,48,0.18); padding:3px 10px; border-radius:12px; font-size:11px; font-weight:600; }
+  .mentor-request{ margin-top:18px; width:100%; background:var(--wine); color:var(--parchment-soft); border:none; padding:11px; border-radius:3px; font-weight:700; font-size:13.5px; }
+  .mentor-request:hover{ background:#5f1c26; }
+
+  /* Edir cards */
+  .edir-list{ display:flex; flex-direction:column; gap:18px; }
+  .edir-card{ background:var(--parchment); color:var(--charcoal); border-radius:5px; padding:28px; display:grid; grid-template-columns:1fr 220px; gap:26px; align-items:center; border-left:4px solid var(--wine); }
+  .edir-title{ font-size:18px; font-weight:700; color:var(--charcoal); }
+  .edir-desc{ font-size:14px; color:rgba(36,28,19,0.72); margin-top:8px; max-width:480px; }
+  .edir-progress-wrap{ display:flex; flex-direction:column; gap:8px; }
+  .edir-bar-track{ height:8px; background:rgba(36,28,19,0.12); border-radius:6px; overflow:hidden; }
+  .edir-bar-fill{ height:100%; background:linear-gradient(90deg,var(--wine),var(--gold)); border-radius:6px; }
+  .edir-amounts{ display:flex; justify-content:space-between; font-size:12.5px; color:rgba(36,28,19,0.65); }
+  .edir-amounts b{ color:var(--wine); }
+  .contribute-btn{ background:var(--gold); color:var(--ink-deep); border:none; padding:10px; border-radius:3px; font-weight:700; font-size:13px; margin-top:4px; }
+  .contribute-btn:hover{ background:var(--gold-bright); }
+  .privacy-note{ display:flex; align-items:flex-start; gap:12px; background:rgba(201,154,60,0.06); border:1px solid var(--line); border-radius:4px; padding:18px 20px; margin-bottom:32px; font-size:13.5px; color:var(--mist); }
+
+  /* Modal */
+  .modal-overlay{ position:fixed; inset:0; background:rgba(13,30,26,0.82); display:none; align-items:center; justify-content:center; z-index:100; padding:24px; backdrop-filter:blur(3px); }
+  .modal-overlay.open{ display:flex; }
+  .modal-box{ background:var(--parchment); color:var(--charcoal); max-width:480px; width:100%; border-radius:6px; padding:38px; position:relative; }
+  .modal-box::before{ content:""; position:absolute; top:0; left:0; right:0; height:5px; background:linear-gradient(90deg,var(--wine),var(--gold)); border-radius:6px 6px 0 0; }
+  .modal-close{ position:absolute; top:18px; left:18px; background:none; border:none; font-size:22px; color:rgba(36,28,19,0.5); }
+  .modal-close:hover{ color:var(--wine); }
+  .modal-box h3{ color:var(--charcoal); font-size:21px; margin:10px 0 20px; }
+  .modal-field{ margin-bottom:16px; display:flex; flex-direction:column; gap:6px; }
+  .modal-field label{ font-size:13px; font-weight:600; color:var(--charcoal); }
+  .modal-field input, .modal-field textarea{ padding:11px 14px; border-radius:3px; border:1px solid rgba(36,28,19,0.2); font-family:var(--font-body); font-size:14px; }
+  .modal-submit{ background:var(--wine); color:var(--parchment-soft); border:none; padding:12px 28px; border-radius:3px; font-weight:700; font-size:14px; margin-top:6px; }
+  .modal-submit:hover{ background:#5f1c26; }
+  .modal-msg{ margin-top:14px; font-size:13.5px; color:var(--wine); font-weight:600; }
+
+  .site-footer{ padding:40px 0; border-top:1px solid var(--line); text-align:center; }
+  .site-footer .copyright{ font-size:13px; color:rgba(201,214,206,0.6); }
+
+  @media (max-width:900px){
+    .mentor-grid{ grid-template-columns:repeat(2,1fr); }
+    .edir-card{ grid-template-columns:1fr; }
+  }
+  @media (max-width:600px){ .mentor-grid{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="logo">
+      <svg class="mark" viewBox="0 0 40 40" fill="none"><path d="M20 3 L20 37 M6 12 L34 12 M10 20 L30 20 M8 28 L32 28" stroke="#C99A3C" stroke-width="2"/></svg>
+      ማኅበር ኔትወርክ
+    </div>
+    <a href="#" class="back-link">← ወደ መነሻ ገጽ</a>
+  </div>
+</header>
+
+<section class="page-hero wrap">
+  <span class="eyebrow">ምሰሶ ሁለት · ማኅበራዊና የወንድማማችነት መድረክ</span>
+  <h1>ማኅበራዊ መድረክ</h1>
+  <p>ልምድ ያካበቱ ምሁራን ለወጣቶች መንገድ የሚያሳዩበት፣ እና ወገኖቻችን በችግር ጊዜ የሚደጋገፉበት የጋራ ቤት።</p>
+  <div class="tabs-nav">
+    <button class="tab-btn active" data-tab="mentor">የክህሎትና ሥልጠና ማዕከል<span class="underline"></span></button>
+    <button class="tab-btn" data-tab="edir">የበጎ አድራጎትና ድጋፍ<span class="underline"></span></button>
+  </div>
+</section>
+
+<div class="wrap">
+  <!-- Mentorship -->
+  <div class="tab-panel active" id="tab-mentor">
+    <div class="panel-head">
+      <div>
+        <h2>መካሪዎችን ያግኙ</h2>
+        <p>አንጋፋና ስኬታማ ምሁራን ለወጣት ተማሪዎችና ለአዲስ ተመራቂዎች የሙያና የሕይወት መመሪያ ይሰጣሉ።</p>
+      </div>
+      <button class="action-btn">መካሪ ይሁኑ</button>
+    </div>
+
+    <div class="mentor-grid" id="mentorGrid"></div>
+  </div>
+
+  <!-- Edir -->
+  <div class="tab-panel" id="tab-edir">
+    <div class="panel-head">
+      <div>
+        <h2>የድጋፍ ጥያቄዎች</h2>
+        <p>ወገኖቻችን በሕመም፣ በስደት ወይም በተለያዩ ማኅበራዊ ቀውሶች ውስጥ ሲያልፉ በገንዘብና በዕውቀት እንደግፋቸዋለን።</p>
+      </div>
+      <button class="action-btn">የድጋፍ ጥያቄ ያስገቡ</button>
+    </div>
+
+    <div class="privacy-note">🔒 የግላዊነት ማረጋገጫ፦ የእያንዳንዱ ጥያቄ ዝርዝር በማኅበሩ አስተዳዳሪዎች ተረጋግጦ ብቻ ይታያል፤ የግል መረጃ ያለፈቃድ አይጋራም።</div>
+
+    <div class="edir-list" id="edirList"></div>
+  </div>
+</div>
+
+<!-- Mentor request modal -->
+<div class="modal-overlay" id="mentorModal">
+  <div class="modal-box">
+    <button class="modal-close" data-close="mentorModal">✕</button>
+    <h3 id="mentorModalTitle">የምክር ጥያቄ</h3>
+    <form id="mentorForm">
+      <div class="modal-field"><label>ስም</label><input type="text" required></div>
+      <div class="modal-field"><label>የሚፈልጉት የምክር ርዕስ</label><textarea rows="3" placeholder="ምን ላይ ድጋፍ ይፈልጋሉ?"></textarea></div>
+      <button type="submit" class="modal-submit">ጥያቄ ላክ</button>
+      <div class="modal-msg" id="mentorMsg"></div>
+    </form>
+  </div>
+</div>
+
+<!-- Contribute modal -->
+<div class="modal-overlay" id="edirModal">
+  <div class="modal-box">
+    <button class="modal-close" data-close="edirModal">✕</button>
+    <h3 id="edirModalTitle">ድጋፍ ያድርጉ</h3>
+    <form id="edirForm">
+      <div class="modal-field"><label>የሚያዋጡት መጠን (ብር)</label><input type="number" placeholder="ለምሳሌ፦ 500" required></div>
+      <div class="modal-field"><label>ስም (አማራጭ - ማንነትን መደበቅ ይቻላል)</label><input type="text" placeholder="ስም ወይም 'ስም የለሽ'"></div>
+      <button type="submit" class="modal-submit">ማዋጣት አረጋግጡ</button>
+      <div class="modal-msg" id="edirMsg"></div>
+    </form>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap"><span class="copyright">© 2026 ማኅበር ኔትወርክ — ናሙና ንድፍ / Prototype</span></div>
+</footer>
+
+<script>
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Mentors
+  const mentors = [
+    { name:'ዶ/ር ሚካኤል አለሙ', role:'ከፍተኛ የ SAP ስርዓት አርክቴክት · 15 ዓመት ልምድ', bio:'በኢንተርፕራይዝ ሥርዓቶች ትግበራና በአመራርነት ወጣቶችን ይመክራል።', tags:['SAP','ቴክኖሎጂ አመራር'] },
+    { name:'ወ/ሮ ሰላማዊት ኃይሌ', role:'የሕግ ባለሙያ · ከፍተኛ ፍርድ ቤት ጠበቃ', bio:'ለሕግ ተማሪዎችና ለአዲስ ተመራቂ ጠበቆች የሙያ አቅጣጫ ትሰጣለች።', tags:['ሕግ','ውል ማርቀቅ'] },
+    { name:'አቶ ሳሙኤል ተስፋዬ', role:'የፋይናንስ ዳይሬክተር · ባንክ ኢንዱስትሪ', bio:'በፋይናንስ ትንተናና በኢንቨስትመንት ውሳኔ አሰጣጥ ላይ ምክር ይሰጣል።', tags:['ፋይናንስ','ኢንቨስትመንት'] },
+    { name:'ወ/ሮ ብርቱካን ገብሬ', role:'የሕክምና ዶክተር · ውስጣዊ ደዌ ስፔሻሊስት', bio:'ለሕክምና ተማሪዎች የመኖሪያ ፕሮግራም ምርጫና የሙያ እድገት ትመክራለች።', tags:['ሕክምና','ስፔሻላይዜሽን'] },
+    { name:'አቶ ዳዊት ማሞ', role:'የቢዝነስ መሥራችና ባለሀብት', bio:'አዳዲስ የቢዝነስ ሐሳቦችን ከጅምር እስከ እድገት ያማክራል።', tags:['ስታርትአፕ','ቢዝነስ'] },
+    { name:'ወ/ሮ ትዕግስት ደምሴ', role:'የምህንድስና ፕሮጀክት ማናጀር', bio:'የግንባታ ፕሮጀክት አመራርና የቡድን አስተዳደር ልምድ ታካፍላለች።', tags:['ምህንድስና','ፕሮጀክት አመራር'] },
+  ];
+  const mentorGrid = document.getElementById('mentorGrid');
+  mentors.forEach(m => {
+    const card = document.createElement('div');
+    card.className = 'mentor-card';
+    card.innerHTML = `
+      <div class="mentor-avatar">${m.name[3] || m.name[0]}</div>
+      <div class="mentor-name">${m.name}</div>
+      <div class="mentor-role">${m.role}</div>
+      <p class="mentor-bio">${m.bio}</p>
+      <div class="mentor-tags">${m.tags.map(t=>`<span class="mentor-tag">${t}</span>`).join('')}</div>
+      <button class="mentor-request">የምክር ጥያቄ ላክ</button>`;
+    card.querySelector('.mentor-request').addEventListener('click', () => {
+      document.getElementById('mentorModalTitle').textContent = 'ለ ' + m.name + ' የምክር ጥያቄ';
+      openModal('mentorModal');
+    });
+    mentorGrid.appendChild(card);
+  });
+
+  // Edir cases
+  const cases = [
+    { title:'የሕክምና ወጪ ድጋፍ — ለወጣት እናት', desc:'በድንገተኛ የጤና ችግር ምክንያት የቀዶ ጥገና ወጪ ድጋፍ የሚያስፈልጋት ወጣት እናት።', raised:34500, goal:60000 },
+    { title:'ለተፈናቀሉ ቤተሰብ የመኖሪያ ድጋፍ', desc:'በአካባቢያዊ ግጭት ምክንያት የተፈናቀለ ቤተሰብ ጊዜያዊ የመኖሪያ ወጪ ድጋፍ ይፈልጋል።', raised:18200, goal:45000 },
+    { title:'የትምህርት ክፍያ ድጋፍ — ዩኒቨርሲቲ ተማሪ', desc:'ቤተሰብ ገቢ በማጣቱ ምክንያት የትምህርት ክፍያ መክፈል ያልቻለ ወጣት ተማሪ።', raised:9800, goal:20000 },
+  ];
+  const edirList = document.getElementById('edirList');
+  cases.forEach(c => {
+    const pct = Math.min(100, Math.round((c.raised / c.goal) * 100));
+    const card = document.createElement('div');
+    card.className = 'edir-card';
+    card.innerHTML = `
+      <div>
+        <div class="edir-title">${c.title}</div>
+        <div class="edir-desc">${c.desc}</div>
+      </div>
+      <div class="edir-progress-wrap">
+        <div class="edir-bar-track"><div class="edir-bar-fill" style="width:${pct}%"></div></div>
+        <div class="edir-amounts"><span>ተሰብስቧል: <b>ብር ${c.raised.toLocaleString()}</b></span><span>${pct}%</span></div>
+        <div class="edir-amounts"><span>ግብ: ብር ${c.goal.toLocaleString()}</span></div>
+        <button class="contribute-btn">ድጋፍ ያድርጉ</button>
+      </div>`;
+    card.querySelector('.contribute-btn').addEventListener('click', () => {
+      document.getElementById('edirModalTitle').textContent = 'ለ "' + c.title + '" ድጋፍ ያድርጉ';
+      openModal('edirModal');
+    });
+    edirList.appendChild(card);
+  });
+
+  // Modals
+  function openModal(id){ document.getElementById(id).classList.add('open'); }
+  function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+  document.querySelectorAll('.modal-close').forEach(btn => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.close));
+  });
+  document.querySelectorAll('.modal-overlay').forEach(ov => {
+    ov.addEventListener('click', (e) => { if(e.target === ov) ov.classList.remove('open'); });
+  });
+  document.getElementById('mentorForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('mentorMsg').textContent = 'ጥያቄዎ ተልኳል — መካሪው በቅርቡ ያገኝዎታል (ናሙና ምላሽ)።';
+  });
+  document.getElementById('edirForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('edirMsg').textContent = 'እናመሰግናለን! ማዋጣትዎ ተመዝግቧል (ናሙና ምላሽ — backend የለም)።';
+  });
+</script>
+</body>
+</html>

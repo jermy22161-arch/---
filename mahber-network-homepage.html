@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ኮይኖንያ ኔትወርክ — Mahber Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@400;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #16302A;
+    --ink-deep: #0D1E1A;
+    --parchment: #F1E6C8;
+    --parchment-soft: #F7EFDA;
+    --gold: #C99A3C;
+    --gold-bright: #E3BB5C;
+    --wine: #7B2530;
+    --charcoal: #241C13;
+    --mist: #C9D6CE;
+    --line: rgba(201,154,60,0.35);
+    --font-display: "Noto Serif Ethiopic", serif;
+    --font-body: "Noto Sans Ethiopic", sans-serif;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--ink);
+    color: var(--mist);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  h1,h2,h3,h4{ font-family: var(--font-display); color: var(--parchment-soft); margin:0; }
+  p{ margin:0; }
+  a{ color: inherit; text-decoration:none; }
+  button{ font-family: inherit; cursor:pointer; }
+  img,svg{ display:block; max-width:100%; }
+
+  .wrap{ max-width: 1180px; margin:0 auto; padding: 0 24px; }
+  .eyebrow{
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    color: var(--gold-bright);
+    font-weight: 600;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background: var(--gold-bright);
+    display:inline-block;
+  }
+
+  /* ===== Header ===== */
+  .site-header{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(13,30,26,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height: 76px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:12px;
+    font-family: var(--font-display);
+    font-size: 20px; font-weight:700; color: var(--parchment-soft);
+  }
+  .logo .mark{ width:30px; height:30px; }
+  .nav-links{
+    display:flex; gap: 34px; list-style:none; margin:0; padding:0;
+  }
+  .nav-links a{
+    font-size: 15px; font-weight: 500; color: var(--mist);
+    position: relative; padding: 6px 0;
+  }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:0; height:2px; width:0;
+    background: var(--gold-bright); transition: width .25s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-links a:hover{ color: var(--parchment-soft); }
+
+  .cta-btn{
+    background: var(--gold);
+    color: var(--ink-deep);
+    font-weight:700;
+    padding: 11px 22px;
+    border-radius: 3px;
+    border: 1px solid var(--gold);
+    font-size: 14.5px;
+    letter-spacing: .01em;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .cta-btn:hover{ background: var(--gold-bright); transform: translateY(-1px); }
+  .ghost-btn{
+    background: transparent; color: var(--parchment-soft);
+    border: 1px solid var(--line); padding: 11px 22px; border-radius:3px;
+    font-size:14.5px; font-weight:600; transition: border-color .2s ease, color .2s ease;
+  }
+  .ghost-btn:hover{ border-color: var(--gold-bright); color: var(--gold-bright); }
+
+  .menu-toggle{
+    display:none; flex-direction:column; gap:5px; background:none; border:none; padding:8px;
+  }
+  .menu-toggle span{ width:24px; height:2px; background: var(--parchment-soft); }
+
+  /* ===== Hero ===== */
+  .hero{
+    position: relative;
+    padding: 108px 0 120px;
+    overflow:hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-pattern{
+    position:absolute; inset:0; opacity: 0.10; pointer-events:none;
+  }
+  .hero .wrap{ position:relative; text-align:center; }
+  .hero h1{
+    font-size: clamp(40px, 6vw, 74px);
+    line-height:1.15;
+    font-weight:700;
+    margin-top: 22px;
+  }
+  .hero .sub{
+    max-width: 620px; margin: 26px auto 0;
+    font-size: 18px; color: var(--mist);
+  }
+  .hero-actions{
+    display:flex; gap:16px; justify-content:center; margin-top: 40px; flex-wrap:wrap;
+  }
+  .hero-ornament{
+    width: 120px; margin: 0 auto;
+  }
+
+  /* ===== Quicknav (three pillars strip) ===== */
+  .quicknav{
+    border-bottom: 1px solid var(--line);
+    background: var(--ink-deep);
+  }
+  .quicknav .wrap{
+    display:grid; grid-template-columns: repeat(3,1fr);
+  }
+  .quicknav a{
+    display:flex; align-items:center; gap:14px;
+    padding: 26px 20px;
+    border-left: 1px solid var(--line);
+    transition: background .2s ease;
+  }
+  .quicknav a:first-child{ border-left:none; }
+  .quicknav a:hover{ background: rgba(201,154,60,0.06); }
+  .quicknav .qn-icon{ width:34px; height:34px; flex-shrink:0; }
+  .quicknav .qn-num{ font-family: var(--font-display); color: var(--gold-bright); font-size:13px; display:block; margin-bottom:4px; }
+  .quicknav .qn-title{ font-weight:600; color: var(--parchment-soft); font-size: 15.5px; }
+
+  /* ===== Pillar sections ===== */
+  .pillar-section{
+    padding: 96px 0;
+    position: relative;
+  }
+  .pillar-section.alt{ background: var(--ink-deep); }
+  .pillar-head{
+    max-width: 640px; margin-bottom: 56px;
+  }
+  .pillar-head h2{
+    font-size: clamp(28px, 3.4vw, 40px);
+    margin-top: 14px;
+  }
+  .pillar-head .subtitle-en{
+    color: var(--gold-bright); font-size: 14px; letter-spacing:.06em; margin-top:8px; display:block;
+    font-style: italic;
+  }
+
+  .accordion{ border-top: 1px solid var(--line); }
+  .accordion-item{ border-bottom: 1px solid var(--line); }
+  .accordion-trigger{
+    width:100%; background:none; border:none; color: var(--parchment-soft);
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 26px 4px; text-align: right;
+    font-family: var(--font-display); font-size: 21px; font-weight:600;
+  }
+  .accordion-trigger .num{ color: var(--gold-bright); font-family: var(--font-body); font-size:14px; margin-left:auto; margin-right:20px; opacity:.8;}
+  .accordion-trigger-inner{ display:flex; align-items:center; gap:18px; }
+  .accordion-plus{
+    width:22px; height:22px; position:relative; flex-shrink:0;
+  }
+  .accordion-plus::before, .accordion-plus::after{
+    content:""; position:absolute; background: var(--gold-bright);
+  }
+  .accordion-plus::before{ width:100%; height:2px; top:50%; left:0; transform:translateY(-50%); }
+  .accordion-plus::after{ width:2px; height:100%; left:50%; top:0; transform:translateX(-50%); transition: transform .25s ease; }
+  .accordion-item.open .accordion-plus::after{ transform: translateX(-50%) rotate(90deg); }
+
+  .accordion-panel{
+    max-height:0; overflow:hidden; transition: max-height .35s ease;
+  }
+  .accordion-panel-inner{
+    padding: 0 4px 30px; display:flex; gap: 30px; flex-wrap:wrap;
+  }
+  .accordion-panel-inner p{ flex:1; min-width:260px; color: var(--mist); font-size:15.5px; }
+  .accordion-tag{
+    display:inline-block; background: rgba(201,154,60,0.12); color: var(--gold-bright);
+    border:1px solid var(--line); padding:5px 14px; border-radius:20px; font-size:12.5px;
+    font-weight:600; height:fit-content;
+  }
+
+  .card-grid{
+    display:grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+  }
+  .feature-card{
+    background: var(--parchment); color: var(--charcoal);
+    border-radius: 4px; padding: 34px 30px;
+    position:relative; overflow:hidden;
+    border: 1px solid rgba(36,28,19,0.08);
+  }
+  .feature-card::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:4px;
+    background: linear-gradient(90deg, var(--wine), var(--gold));
+  }
+  .feature-card h3{ color: var(--charcoal); font-size:22px; margin-bottom:12px; }
+  .feature-card p{ color: rgba(36,28,19,0.78); font-size:15px; margin-bottom: 20px;}
+  .feature-card .how-toggle{
+    background:none; border:none; color: var(--wine); font-weight:700; font-size:14px;
+    display:flex; align-items:center; gap:8px; padding:0;
+  }
+  .feature-card .how-toggle::after{ content:"→"; transition: transform .2s ease; }
+  .feature-card .how-toggle.open::after{ transform: rotate(90deg); }
+  .how-steps{ max-height:0; overflow:hidden; transition:max-height .35s ease; }
+  .how-steps ol{ margin: 16px 0 0; padding-right: 20px; padding-left:0; }
+  .how-steps li{ margin-bottom:8px; font-size:14px; color: rgba(36,28,19,0.75); }
+
+  /* ===== Tabs (The Word) ===== */
+  .tabs-nav{ display:flex; gap:8px; border-bottom:1px solid var(--line); margin-bottom: 36px; }
+  .tab-btn{
+    background:none; border:none; color: var(--mist); font-family: var(--font-display);
+    font-size: 18px; padding: 14px 22px; position:relative; font-weight:600;
+  }
+  .tab-btn.active{ color: var(--gold-bright); }
+  .tab-btn .underline{
+    position:absolute; left:0; right:0; bottom:-1px; height:2px; background: var(--gold-bright);
+    transform: scaleX(0); transition: transform .25s ease;
+  }
+  .tab-btn.active .underline{ transform: scaleX(1); }
+
+  .tab-panel{ display:none; }
+  .tab-panel.active{ display:block; }
+
+  .book-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+  .book-card{
+    background: var(--parchment-soft); border-radius:3px; padding: 22px 18px;
+    border-bottom: 5px solid var(--wine);
+    color: var(--charcoal);
+  }
+  .book-card .tag{ font-size:11.5px; color: var(--wine); font-weight:700; letter-spacing:.05em; }
+  .book-card h4{ color: var(--charcoal); font-size:16.5px; margin: 10px 0 8px; line-height:1.4; }
+  .book-card .fmt{ font-size:13px; color: rgba(36,28,19,0.6); }
+
+  .thread-list{ display:flex; flex-direction:column; gap:1px; background: var(--line); border-radius:3px; overflow:hidden; }
+  .thread{
+    background: var(--ink-deep); padding: 22px 26px; display:flex; justify-content:space-between; align-items:center; gap:20px;
+  }
+  .thread:hover{ background: rgba(201,154,60,0.05); }
+  .thread .t-title{ color: var(--parchment-soft); font-weight:600; font-size:16px; }
+  .thread .t-meta{ font-size:13px; color: var(--mist); opacity:.75; margin-top:6px; }
+  .thread .t-count{ font-family: var(--font-display); color: var(--gold-bright); font-size:20px; text-align:center; flex-shrink:0; }
+  .thread .t-count span{ display:block; font-family: var(--font-body); font-size:11px; color: var(--mist); }
+
+  /* ===== Join section ===== */
+  .join-section{
+    padding: 100px 0; text-align:center; position:relative;
+    background: linear-gradient(180deg, var(--ink), var(--ink-deep));
+    border-top:1px solid var(--line);
+  }
+  .join-section h2{ font-size: clamp(28px,4vw,42px); }
+  .join-section .sub{ max-width:520px; margin: 18px auto 40px; color: var(--mist); }
+  .join-form{
+    display:flex; gap:12px; max-width: 560px; margin: 0 auto; flex-wrap:wrap; justify-content:center;
+  }
+  .join-form input, .join-form select{
+    flex:1; min-width:180px; padding: 14px 18px; border-radius:3px; border:1px solid var(--line);
+    background: rgba(241,230,200,0.06); color: var(--parchment-soft); font-family: var(--font-body); font-size:15px;
+  }
+  .join-form input::placeholder{ color: rgba(201,214,206,0.5); }
+  .join-form input:focus, .join-form select:focus{ outline:2px solid var(--gold-bright); outline-offset:2px; }
+  .join-msg{
+    margin-top:20px; font-size:14.5px; color: var(--gold-bright); min-height: 20px; font-weight:600;
+  }
+
+  /* ===== Footer ===== */
+  .site-footer{ padding: 50px 0; border-top:1px solid var(--line); }
+  .site-footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+  .site-footer .foot-links{ display:flex; gap:26px; list-style:none; padding:0; margin:0; font-size:14px; }
+  .site-footer .copyright{ font-size:13px; color: rgba(201,214,206,0.6); }
+
+  /* ===== Reveal on scroll ===== */
+  .reveal{ opacity:0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 900px){
+    .card-grid{ grid-template-columns: 1fr; }
+    .book-grid{ grid-template-columns: repeat(2,1fr); }
+    .quicknav .wrap{ grid-template-columns: 1fr; }
+    .quicknav a{ border-left:none; border-top:1px solid var(--line); }
+    .quicknav a:first-child{ border-top:none; }
+  }
+  @media (max-width: 760px){
+    .nav-links{ display:none; }
+    .menu-toggle{ display:flex; }
+    .site-header .cta-btn{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header class="site-header">
+  <div class="wrap">
+    <div class="logo">
+      <svg class="mark" viewBox="0 0 40 40" fill="none">
+        <path d="M20 3 L20 37 M6 12 L34 12 M10 20 L30 20 M8 28 L32 28" stroke="#C99A3C" stroke-width="2"/>
+        <circle cx="20" cy="12" r="3.2" fill="#E3BB5C"/>
+      </svg>
+      ኮይኖንያ ኔትወርክ
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#hero">መግቢያ</a></li>
+        <li><a href="#pillar-econ">ሥራና ቢዝነስ</a></li>
+        <li><a href="#pillar-social">ማኅበረሰብ</a></li>
+        <li><a href="#pillar-word">ዲጂታል ቤተ-መጻሕፍት</a></li>
+		<li><a href="#pillar-word">የውይይት መድረክ</a></li> 
+      </ul>
+    </nav>
+    <a href="#join" class="cta-btn">ተቀላቀሉ</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="ማውጫ ክፈት"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="hero">
+  <svg class="hero-pattern" viewBox="0 0 1180 520" preserveAspectRatio="none">
+    <defs>
+      <pattern id="interlace" width="90" height="90" patternUnits="userSpaceOnUse">
+        <path d="M0 45 C 22 10, 68 10, 90 45 C 68 80, 22 80, 0 45 Z" fill="none" stroke="#C99A3C" stroke-width="1.4"/>
+        <path d="M45 0 C 80 22, 80 68, 45 90 C 10 68, 10 22, 45 0 Z" fill="none" stroke="#C99A3C" stroke-width="1.4"/>
+      </pattern>
+    </defs>
+    <rect width="1180" height="520" fill="url(#interlace)"/>
+  </svg>
+  <div class="wrap">
+    <span class="eyebrow" style="justify-content:center;">እምነት · ሙያ · ወንድማማችነት</span>
+    <h1>ኮይኖንያ ኔትወርክ</h1>
+    <p class="sub">ኦርቶዶክሳዊ ወጣት ባለሙያዎች፣ ነጋዴዎችና ተማሪዎች በእምነትና በሥራ የሚተሳሰሩበት፣ የሚደጋገፉበትና አብረው የሚያድጉበት ዲጂታል ማኅበር።</p>
+    <div class="hero-actions">
+      <a href="#join" class="cta-btn">አባል ይሁኑ</a>
+      <a href="#pillar-econ" class="ghost-btn">ሦስቱን ምሰሶዎች ይመልከቱ</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Quicknav ===== -->
+<section class="quicknav">
+  <div class="wrap">
+    <a href="#pillar-econ">
+      <svg class="qn-icon" viewBox="0 0 34 34" fill="none"><rect x="6" y="13" width="22" height="15" rx="1.5" stroke="#E3BB5C" stroke-width="1.6"/><path d="M12 13V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4" stroke="#E3BB5C" stroke-width="1.6"/></svg>
+      <span><span class="qn-num">ምሰሶ 01</span><span class="qn-title">የሥራና የቢዝነስ ማዕከል</span></span>
+    </a>
+    <a href="#pillar-social">
+      <svg class="qn-icon" viewBox="0 0 34 34" fill="none"><circle cx="13" cy="12" r="4.5" stroke="#E3BB5C" stroke-width="1.6"/><circle cx="23" cy="15" r="3.5" stroke="#E3BB5C" stroke-width="1.6"/><path d="M5 28c0-5 4-8.5 8-8.5s8 3.5 8 8.5M20 28c0-3.5 2.5-6.5 6-6.5s6 3 6 6.5" stroke="#E3BB5C" stroke-width="1.6"/></svg>
+      <span><span class="qn-num">ምሰሶ 02</span><span class="qn-title">ማኅበራዊና የወንድማማችነት መድረክ</span></span>
+    </a>
+    <a href="#pillar-word">
+      <svg class="qn-icon" viewBox="0 0 34 34" fill="none"><path d="M17 9c-3-2-7-2-11-1v18c4-1 8-1 11 1c3-2 7-2 11-1V8c-4-1-8-1-11 1Z" stroke="#E3BB5C" stroke-width="1.6"/><path d="M17 9v18" stroke="#E3BB5C" stroke-width="1.6"/></svg>
+      <span><span class="qn-num">ምሰሶ 03</span><span class="qn-title">መጽሐፍ ቅዱሳዊና መለኮታዊ ዕውቀት</span></span>
+    </a>
+	
+  </div>
+</section>
+
+<!-- ===== Pillar 1: Economic ===== -->
+<section class="pillar-section" id="pillar-econ">
+  <div class="wrap">
+    <div class="pillar-head reveal">
+      <span class="eyebrow">ምሰሶ አንድ</span>
+      <h2>የሥራና የቢዝነስ ማዕከል</h2>
+      <span class="subtitle-en">Koinonia Jobs &amp; Business</span>
+    </div>
+
+    <div class="accordion reveal">
+      <div class="accordion-item open">
+        <button class="accordion-trigger">
+          <span class="accordion-trigger-inner"><span class="accordion-plus"></span>የባለሙያዎች ማውጫ</span>
+          <span class="num">Professional Directory</span>
+        </button>
+        <div class="accordion-panel">
+          <div class="accordion-panel-inner">
+            <p>ወጣት መሐንዲሶች፣ የሕግ ባለሙያዎች፣ የቴክኖሎጂ ባለሙያዎች ፣ አካውንታንቶችና ሌሎችም የሙያ ፕሮፋይላቸውን የሚመዘግቡበትና እርስ በርስ የሚተዋወቁበት ገጽ። እያንዳንዱ አባል የትምህርት ደረጃውን፣ የሥራ ልምዱንና ልዩ ክህሎቱን በዝርዝር ያስቀምጣል።</p>
+            <a href="professional-directory-form.html">
+			<span class="accordion-tag">መገለጫ ገጽ ማዘጋጀት</span>
+			</a>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span class="accordion-trigger-inner"><span class="accordion-plus"></span>የሥራና የጨረታ ማስታወቂያ</span>
+          <span class="num">Job Board</span>
+        </button>
+        <div class="accordion-panel">
+          <div class="accordion-panel-inner">
+            <p>በኦርቶዶክሳውያን ባለሀብቶችና ድርጅቶች የሚወጡ ክፍት የሥራ ቦታዎችና ጨረታዎች ለወጣቶች ብቻ በነፃ የሚለጠፉበት ሰሌዳ። እያንዳንዱ ማስታወቂያ በሙያ ዘርፍና በአካባቢ ተለይቶ ይታያል፤ አመልካቾችም ፈጣን ማመልከቻ መላክ ይችላሉ።</p>
+           <a href="job-board-listing.html">
+		   <span class="accordion-tag">ነፃ ማስታወቂያ ለወጣቶች</span>
+		   </a>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span class="accordion-trigger-inner"><span class="accordion-plus"></span>የኅብረት ሥራና የገበያ ቦታ</span>
+          <span class="num">Marketplace</span>
+        </button>
+        <div class="accordion-panel">
+          <div class="accordion-panel-inner">
+            <p>ወጣት የቢዝነስ ፈጣሪዎች ምርታቸውንና አገልግሎታቸውን የሚያስተዋውቁበት፣ ደንበኞችን የሚያገኙበትና እርስ በርስ የንግድ ትስስር (Business Networking) የሚፈጥሩበት ገበያ ቦታ።</p>
+			<a href="marketplace.html">
+            <span class="accordion-tag">የንግድ ትስስር</span>
+			</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Pillar 2: Social ===== -->
+<section class="pillar-section alt" id="pillar-social">
+  <div class="wrap">
+    <div class="pillar-head reveal">
+      <span class="eyebrow">ምሰሶ ሁለት</span>
+      <h2>ማኅበራዊና የወንድማማችነት መድረክ</h2>
+      <span class="subtitle-en">Habesha Christian Fellowship</span>
+    </div>
+
+    <div class="card-grid reveal">
+      <div class="feature-card">
+        <h3>የክህሎትና የሥልጠና ማዕከል</h3>
+        <p>አንጋፋና ስኬታማ ምሁራን ለወጣት ተማሪዎችና ለአዲስ ተመራቂዎች የሙያና የሕይወት መመሪያ (Mentorship) የሚሰጡበት የተደራጀ ሥርዓት።</p>
+        <button class="how-toggle">እንዴት ይሠራል</button>
+        <div class="how-steps">
+          <ol>
+            <li>የክህሎትና ፍላጎትዎን መሠረት አድርገው መካሪ ይምረጡ</li>
+            <li>ወርሃዊ የተመሳሳይ ውይይት ቀጠሮ ይያዙ</li>
+            <li>የሂደትዎን ግስጋሴ በመድረኩ ይከታተሉ</li>
+          </ol>
+        </div>
+      </div>
+      <div class="feature-card">
+        <h3>የበጎ አድራጎትና ድጋፍ (Edir)</h3>
+        <p>ወጣቶች በሕመም፣ በስደት ወይም በተለያዩ ማኅበራዊ ቀውሶች ውስጥ ያሉ ወገኖቻቸውን በገንዘብና በዕውቀት የሚረዱበት አስተማማኝ የጋራ ድጋፍ መድረክ።</p>
+        <button class="how-toggle">እንዴት ይሠራል</button>
+        <div class="how-steps">
+          <ol>
+            <li>የድጋፍ ጥያቄ በአስተማማኝ ሁኔታ ይመዘገባል</li>
+            <li>የማኅበሩ አባላት በፈቃደኝነት ያዋጣሉ</li>
+            <li>ድጋፉ በግልጽነት ለተጠቃሚው ይደርሳል</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Pillar 3: The Word ===== -->
+<section class="pillar-section" id="pillar-word">
+  <div class="wrap">
+    <div class="pillar-head reveal">
+      <span class="eyebrow">ምሰሶ ሦስት</span>
+      <h2>መጽሐፍ ቅዱሳዊና መለኮታዊ ዕውቀት</h2>
+     
+    </div>
+
+    <div class="reveal">
+      <div class="tabs-nav">
+        <button class="tab-btn active" data-tab="library">ዲጂታል ቤተ-መጻሕፍት<span class="underline"></span></button>
+        <button class="tab-btn" data-tab="forum">የውይይት መድረክ<span class="underline"></span></button>
+      </div>
+
+      <div class="tab-panel active" id="tab-library">
+        <div class="book-grid">
+          <div class="book-card"><span class="tag">ሥራ ባህል</span><h4>ክርስቲያናዊ የሥራ ስነ-ምግባር</h4><span class="fmt">መጽሐፍ · PDF</span></div>
+          <div class="book-card"><span class="tag">ማኅበራዊ ኃላፊነት</span><h4>ለወጣቱ ትውልድ ኃላፊነት</h4><span class="fmt">ቪዲዮ ትምህርት</span></div>
+          <div class="book-card"><span class="tag">መንፈሳዊነት</span><h4>እምነትና የዕለት ሥራ</h4><span class="fmt">ድምጽ ንባብ</span></div>
+          <div class="book-card"><span class="tag">አመራር</span><h4>ኦርቶዶክሳዊ አመራርነት</h4><span class="fmt">ጽሑፍ</span></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-forum">
+        <div class="thread-list">
+          <div class="thread">
+            <div><div class="t-title">በሥራ ቦታ እምነትን እንዴት መግለጽ ይቻላል?</div><div class="t-meta">ከሊቀ ጠበብት ጋር ውይይት</div></div>
+            <div class="t-count">42<span>ምላሽ</span></div>
+          </div>
+          <div class="thread">
+            <div><div class="t-title">ስደት ውስጥ ያለ ወጣት እንዴት ይደገፍ?</div><div class="t-meta">ማኅበራዊ ድጋፍ ክፍል</div></div>
+            <div class="t-count">27<span>ምላሽ</span></div>
+          </div>
+          <div class="thread">
+            <div><div class="t-title">ቴክኖሎጂና ባህላዊ እሴቶች — ግጭት ወይስ ትብብር?</div><div class="t-meta">ክፍት ውይይት</div></div>
+            <div class="t-count">63<span>ምላሽ</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Join ===== -->
+<section class="join-section" id="join">
+  <div class="wrap">
+    <span class="eyebrow" style="justify-content:center;">የመጀመሪያውን እርምጃ ይውሰዱ</span>
+    <h2 style="margin-top:14px;">የማኅበሩ አካል ይሁኑ</h2>
+    <p class="sub">ስምዎንና ኢሜይልዎን በማስገባት ብቻ ወደ ማኅበረሰቡ ይግቡ፤ በቅርቡ የመግቢያ ዝርዝር መመሪያ ይደርስዎታል።</p>
+    <form class="join-form" id="joinForm">
+      <input type="text" placeholder="ሙሉ ስም" required>
+      <input type="email" placeholder="ኢሜይል አድራሻ" required>
+      <select>
+        <option>የሙያ ዘርፍ ይምረጡ</option>
+        <option>ቴክኖሎጂ / IT Expert</option>
+        <option>ምህንድስና</option>
+        <option>ሕግ</option>
+        <option>ንግድ / ቢዝነስ</option>
+        <option>ሌላ</option>
+      </select>
+      <button type="submit" class="cta-btn">ይመዝገቡ</button>
+    </form>
+    <div class="join-msg" id="joinMsg"></div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="logo" style="font-size:16px;">
+      <svg class="mark" viewBox="0 0 40 40" fill="none" style="width:22px;height:22px;">
+        <path d="M20 3 L20 37 M6 12 L34 12 M10 20 L30 20 M8 28 L32 28" stroke="#C99A3C" stroke-width="2"/>
+      </svg>
+      ኮይኖንያ ኔትወርክ
+    </div>
+    <ul class="foot-links">
+      <li><a href="#pillar-econ">ሥራና ቢዝነስ</a></li>
+      <li><a href="#pillar-social">ማኅበረሰብ</a></li>
+      <li><a href="#pillar-word">ዲጂታል ቤተ-መጻሕፍት</a></li>
+	  <li><a href="#pillar-word">የውይይት መድረክ</a></li> 
+      <li><a href="#join">ተቀላቀሉ</a></li>
+    </ul>
+    <span class="copyright">© 2026 ኮይኖንያ ኔትወርክ — ናሙና ንድፍ / Prototype</span>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.querySelector('.nav-links');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.style.display === 'flex';
+    navLinks.style.display = isOpen ? 'none' : 'flex';
+    navLinks.style.flexDirection = 'column';
+    navLinks.style.position = 'absolute';
+    navLinks.style.top = '76px';
+    navLinks.style.right = '0';
+    navLinks.style.left = '0';
+    navLinks.style.background = 'rgba(13,30,26,0.98)';
+    navLinks.style.padding = '20px 24px';
+    navLinks.style.gap = '18px';
+  });
+
+  // Accordion (Pillar 1)
+  document.querySelectorAll('.accordion-item').forEach(item => {
+    const trigger = item.querySelector('.accordion-trigger');
+    const panel = item.querySelector('.accordion-panel');
+    if(item.classList.contains('open')){
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+    }
+    trigger.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.accordion-item').forEach(other => {
+        other.classList.remove('open');
+        other.querySelector('.accordion-panel').style.maxHeight = 0;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // How-it-works toggles (Pillar 2)
+  document.querySelectorAll('.how-toggle').forEach(btn => {
+    const steps = btn.nextElementSibling;
+    btn.addEventListener('click', () => {
+      const open = btn.classList.toggle('open');
+      steps.style.maxHeight = open ? steps.scrollHeight + 'px' : 0;
+      btn.textContent = open ? 'ደብቅ' : 'እንዴት ይሠራል';
+    });
+  });
+
+  // Tabs (Pillar 3)
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Join form (demo, no backend)
+  document.getElementById('joinForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('joinMsg').textContent = 'እናመሰግናለን! ምዝገባዎ በተሳካ ሁኔታ ተልኳል — ናሙና ምላሽ (backend የለም)።';
+    e.target.reset();
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+</script>
+</body>
+</html>

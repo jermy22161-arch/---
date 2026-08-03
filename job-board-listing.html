@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>የሥራ ማስታወቂያ — ማኅበር ኔትወርክ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@400;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16302A; --ink-deep:#0D1E1A; --parchment:#F1E6C8; --parchment-soft:#F7EFDA;
+    --gold:#C99A3C; --gold-bright:#E3BB5C; --wine:#7B2530; --charcoal:#241C13; --mist:#C9D6CE;
+    --line: rgba(201,154,60,0.35);
+    --font-display:"Noto Serif Ethiopic", serif; --font-body:"Noto Sans Ethiopic", sans-serif;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--ink); color:var(--mist); font-family:var(--font-body); line-height:1.7; }
+  h1,h2,h3,h4{ font-family:var(--font-display); color:var(--parchment-soft); margin:0; }
+  p{ margin:0; } a{ color:inherit; text-decoration:none; } button{ font-family:inherit; cursor:pointer; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 24px; }
+  .eyebrow{ font-size:13px; letter-spacing:.14em; color:var(--gold-bright); font-weight:600; display:flex; align-items:center; gap:10px; }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--gold-bright); }
+
+  .site-header{ position:sticky; top:0; z-index:50; background:rgba(13,30,26,0.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  .site-header .wrap{ display:flex; align-items:center; justify-content:space-between; height:76px; }
+  .logo{ display:flex; align-items:center; gap:12px; font-family:var(--font-display); font-size:19px; font-weight:700; color:var(--parchment-soft); }
+  .logo .mark{ width:26px; height:26px; }
+  .back-link{ font-size:14.5px; color:var(--mist); }
+  .back-link:hover{ color:var(--gold-bright); }
+
+  .page-hero{ padding:64px 0 36px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:flex-end; gap:30px; flex-wrap:wrap; }
+  .page-hero h1{ font-size:clamp(30px,4vw,44px); margin-top:14px; }
+  .page-hero p{ max-width:520px; margin-top:14px; color:var(--mist); font-size:15.5px; }
+  .post-job-btn{ background:var(--gold); color:var(--ink-deep); font-weight:700; padding:13px 26px; border-radius:3px; border:none; font-size:14.5px; white-space:nowrap; }
+  .post-job-btn:hover{ background:var(--gold-bright); }
+
+  /* Filter bar */
+  .filter-bar{ padding:36px 0; border-bottom:1px solid var(--line); }
+  .search-input{
+    width:100%; padding:15px 20px; border-radius:3px; border:1px solid var(--line);
+    background:rgba(241,230,200,0.06); color:var(--parchment-soft); font-family:var(--font-body); font-size:15px; margin-bottom:20px;
+  }
+  .search-input::placeholder{ color:rgba(201,214,206,0.5); }
+  .search-input:focus{ outline:2px solid var(--gold-bright); outline-offset:1px; }
+  .chip-row{ display:flex; gap:10px; flex-wrap:wrap; }
+  .filter-chip{
+    background:transparent; border:1px solid var(--line); color:var(--mist);
+    padding:9px 18px; border-radius:20px; font-size:13.5px; font-weight:600; transition:all .2s ease;
+  }
+  .filter-chip:hover{ border-color:var(--gold-bright); color:var(--gold-bright); }
+  .filter-chip.active{ background:var(--gold); border-color:var(--gold); color:var(--ink-deep); }
+
+  .result-meta{ padding:26px 0 6px; font-size:14px; color:var(--mist); opacity:.8; }
+  .result-meta b{ color:var(--gold-bright); }
+
+  .job-list{ display:flex; flex-direction:column; gap:16px; padding:22px 0 90px; }
+  .job-card{
+    background:var(--parchment); color:var(--charcoal); border-radius:4px; padding:26px 28px;
+    display:flex; justify-content:space-between; align-items:center; gap:24px; cursor:pointer;
+    border-left:4px solid var(--wine); transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .job-card:hover{ transform:translateX(-4px); box-shadow:0 14px 30px rgba(0,0,0,0.28); }
+  .job-main{ flex:1; }
+  .job-title{ font-size:19px; font-weight:700; color:var(--charcoal); }
+  .job-org{ font-size:14px; color:var(--wine); font-weight:600; margin-top:4px; }
+  .job-meta-row{ display:flex; gap:16px; flex-wrap:wrap; margin-top:12px; }
+  .job-meta-item{ font-size:13px; color:rgba(36,28,19,0.65); display:flex; align-items:center; gap:6px; }
+  .job-tag{ background:rgba(123,37,48,0.08); color:var(--wine); border:1px solid rgba(123,37,48,0.18); padding:4px 12px; border-radius:14px; font-size:11.5px; font-weight:700; flex-shrink:0; }
+  .job-free{ background:rgba(201,154,60,0.15); color:#8a6511; border:1px solid rgba(201,154,60,0.4); padding:4px 12px; border-radius:14px; font-size:11px; font-weight:700; }
+  .job-side{ display:flex; flex-direction:column; align-items:flex-end; gap:10px; flex-shrink:0; }
+  .no-results{ text-align:center; padding:60px 20px; color:var(--mist); opacity:.7; display:none; }
+
+  /* Modal */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(13,30,26,0.82); display:none; align-items:center; justify-content:center;
+    z-index:100; padding:24px; backdrop-filter:blur(3px);
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal-box{
+    background:var(--parchment); color:var(--charcoal); max-width:560px; width:100%; border-radius:6px;
+    padding:40px; position:relative; max-height:85vh; overflow-y:auto;
+  }
+  .modal-box::before{ content:""; position:absolute; top:0; left:0; right:0; height:5px; background:linear-gradient(90deg,var(--wine),var(--gold)); border-radius:6px 6px 0 0; }
+  .modal-close{ position:absolute; top:20px; left:20px; background:none; border:none; font-size:22px; color:rgba(36,28,19,0.5); }
+  .modal-close:hover{ color:var(--wine); }
+  .modal-box h3{ color:var(--charcoal); font-size:24px; margin-bottom:6px; margin-top:10px; }
+  .modal-org{ color:var(--wine); font-weight:600; font-size:14.5px; margin-bottom:20px; }
+  .modal-meta{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
+  .modal-desc{ font-size:14.5px; color:rgba(36,28,19,0.78); line-height:1.8; margin-bottom:26px; }
+  .apply-btn{ background:var(--wine); color:var(--parchment-soft); border:none; padding:13px 30px; border-radius:3px; font-weight:700; font-size:14.5px; }
+  .apply-btn:hover{ background:#5f1c26; }
+
+  .site-footer{ padding:40px 0; border-top:1px solid var(--line); text-align:center; }
+  .site-footer .copyright{ font-size:13px; color:rgba(201,214,206,0.6); }
+
+  @media (max-width:700px){
+    .job-card{ flex-direction:column; align-items:flex-start; }
+    .job-side{ align-items:flex-start; flex-direction:row; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="logo">
+      <svg class="mark" viewBox="0 0 40 40" fill="none"><path d="M20 3 L20 37 M6 12 L34 12 M10 20 L30 20 M8 28 L32 28" stroke="#C99A3C" stroke-width="2"/></svg>
+      ማኅበር ኔትወርክ
+    </div>
+    <a href="mahber-network-homepage.html" class="back-link">← ወደ መነሻ ገጽ</a>
+  </div>
+</header>
+
+<section class="page-hero wrap">
+  <div>
+    <span class="eyebrow">ምሰሶ አንድ · ሥራና ቢዝነስ</span>
+    <h1>የሥራ ማስታወቂያ</h1>
+    <p>በኦርቶዶክሳውያን ባለሀብቶችና ድርጅቶች የሚወጡ ክፍት የሥራ ቦታዎች ለወጣቶች ብቻ በነፃ የሚለጠፉበት ሰሌዳ።</p>
+  </div>
+  <button class="post-job-btn">+ ሥራ ይለጥፉ</button>
+</section>
+
+<section class="filter-bar wrap">
+  <input type="text" class="search-input" id="searchInput" placeholder="የሥራ ስም ወይም ድርጅት ይፈልጉ...">
+  <div class="chip-row" id="chipRow">
+    <button class="filter-chip active" data-cat="all">ሁሉም</button>
+    <button class="filter-chip" data-cat="tech">ቴክኖሎጂ</button>
+    <button class="filter-chip" data-cat="eng">ምህንድስና</button>
+    <button class="filter-chip" data-cat="law">ሕግ</button>
+    <button class="filter-chip" data-cat="finance">ፋይናንስ</button>
+    <button class="filter-chip" data-cat="biz">ንግድ</button>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="result-meta"><b id="resultCount">6</b> ክፍት የሥራ ቦታዎች ተገኝተዋል</div>
+
+  <div class="job-list" id="jobList">
+    <!-- jobs injected by JS -->
+  </div>
+  <div class="no-results" id="noResults">ለፍለጋዎ ምንም ውጤት አልተገኘም። ሌላ ቃል ወይም ማጣሪያ ይሞክሩ።</div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">✕</button>
+    <span class="job-tag" id="modalTag">ቴክኖሎጂ</span>
+    <h3 id="modalTitle">የሥራ ርዕስ</h3>
+    <div class="modal-org" id="modalOrg">ድርጅት</div>
+    <div class="modal-meta" id="modalMeta"></div>
+    <p class="modal-desc" id="modalDesc"></p>
+    <button class="apply-btn">አመልክቱ →</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap"><span class="copyright">© 2026 ማኅበር ኔትወርክ — ናሙና ንድፍ / Prototype</span></div>
+</footer>
+
+<script>
+  const jobs = [
+    { title:'የ አይቲ ባለሙያ (IT Expert)', org:'ቅዱስ ገብርኤል ቴክኖሎጂ ኃ/የተ/ግ/ማ', cat:'tech', catLabel:'ቴክኖሎጂ', location:'አዲስ አበባ', type:'ሙሉ ጊዜ', desc:'ድርጅታችን በ SAP HCM ጊዜ አስተዳደርና ደመወዝ ክፍያ ሞጁሎች ልምድ ያለው ባለሙያ ይፈልጋል። የደመወዝ ክፍያ አካባቢ ውቅር እና ABAP ልማት ላይ ተሳትፎ ይጠበቃል።' },
+    { title:'የሲቪል ምህንድስና ተቆጣጣሪ', org:'ኪዳነ ምሕረት ኮንስትራክሽን', cat:'eng', catLabel:'ምህንድስና', location:'ባህር ዳር', type:'ሙሉ ጊዜ', desc:'የግንባታ ፕሮጀክቶችን የሚከታተልና ጥራት የሚቆጣጠር የሲቪል ምህንድስና ባለሙያ ያስፈልጋል። ቢያንስ የ3 ዓመት ልምድ ይመረጣል።' },
+    { title:'የሕግ አማካሪ (Junior)', org:'ማኅበረ ቅዱሳን የሕግ ክፍል', cat:'law', catLabel:'ሕግ', location:'አዲስ አበባ', type:'ትርፍ ጊዜ', desc:'ለወጣት ተመራቂዎች ተስማሚ የሕግ ምክር አገልግሎት ልምድ የሚያገኙበት ትርፍ ጊዜ ቦታ። ውል ማርቀቅና ምርምር ላይ ድጋፍ ይሰጣል።' },
+    { title:'የፋይናንስ ተንታኝ', org:'ብርሃኑ ንግድ ቡድን', cat:'finance', catLabel:'ፋይናንስ', location:'ድሬዳዋ', type:'ሙሉ ጊዜ', desc:'የድርጅቱን ወርሃዊ የፋይናንስ ሪፖርት የሚያዘጋጅና በጀት የሚተነትን ባለሙያ ተፈላጊ ነው። Excel እና ERP ስርዓት ልምድ ይመረጣል።' },
+    { title:'የገበያ ልማት ኦፊሰር', org:'ሐመረ ኖኅ ንግድ ድርጅት', cat:'biz', catLabel:'ንግድ', location:'ሐዋሳ', type:'ሙሉ ጊዜ', desc:'አዳዲስ የገበያ ዕድሎችን የሚያፈላልግና የደንበኞች ግንኙነት የሚገነባ ወጣት ባለሙያ ፍለጋ ላይ ነን።' },
+    { title:'ግራፊክስ ዲዛይነር ', org:'ቅዱስ ሚካኤል ሶፍትዌር', cat:'tech', catLabel:'ቴክኖሎጂ', location:'የርቀት (Remote)', type:'ሙሉ ጊዜ', desc:'የ SAP ABAP ልማት ልምድ ያለው ገንቢ ለቡድናችን እንፈልጋለን። Dynamic actions እና custom reports ልማት ላይ ትኩረት ይደረጋል።' },
+  ];
+
+  const jobList = document.getElementById('jobList');
+  const noResults = document.getElementById('noResults');
+  const resultCount = document.getElementById('resultCount');
+  let activeCat = 'all';
+  let searchTerm = '';
+
+  function renderJobs(){
+    const filtered = jobs.filter(j => {
+      const matchCat = activeCat === 'all' || j.cat === activeCat;
+      const matchSearch = (j.title + j.org).toLowerCase().includes(searchTerm.toLowerCase());
+      return matchCat && matchSearch;
+    });
+    jobList.innerHTML = '';
+    filtered.forEach((j, i) => {
+      const card = document.createElement('div');
+      card.className = 'job-card';
+      card.innerHTML = `
+        <div class="job-main">
+          <div class="job-title">${j.title}</div>
+          <div class="job-org">${j.org}</div>
+          <div class="job-meta-row">
+            <span class="job-meta-item">📍 ${j.location}</span>
+            <span class="job-meta-item">🕐 ${j.type}</span>
+          </div>
+        </div>
+        <div class="job-side">
+          <span class="job-tag">${j.catLabel}</span>
+          <span class="job-free">ለወጣቶች ነፃ</span>
+        </div>`;
+      card.addEventListener('click', () => openModal(j));
+      jobList.appendChild(card);
+    });
+    resultCount.textContent = filtered.length;
+    noResults.style.display = filtered.length === 0 ? 'block' : 'none';
+  }
+
+  document.getElementById('chipRow').addEventListener('click', (e) => {
+    if(e.target.classList.contains('filter-chip')){
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      e.target.classList.add('active');
+      activeCat = e.target.dataset.cat;
+      renderJobs();
+    }
+  });
+
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    searchTerm = e.target.value;
+    renderJobs();
+  });
+
+  const modalOverlay = document.getElementById('modalOverlay');
+  function openModal(j){
+    document.getElementById('modalTag').textContent = j.catLabel;
+    document.getElementById('modalTitle').textContent = j.title;
+    document.getElementById('modalOrg').textContent = j.org;
+    document.getElementById('modalMeta').innerHTML = `<span class="job-meta-item">📍 ${j.location}</span><span class="job-meta-item">🕐 ${j.type}</span>`;
+    document.getElementById('modalDesc').textContent = j.desc;
+    modalOverlay.classList.add('open');
+  }
+  document.getElementById('modalClose').addEventListener('click', () => modalOverlay.classList.remove('open'));
+  modalOverlay.addEventListener('click', (e) => { if(e.target === modalOverlay) modalOverlay.classList.remove('open'); });
+
+  renderJobs();
+</script>
+</body>
+</html>
